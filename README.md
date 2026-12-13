@@ -2,6 +2,14 @@
 
 Time-series experiments for forecasting stock closing prices: an **LSTM network** trained on 60-day windows of Google (GOOG) prices, and baseline **linear regression** and LSTM studies on Tesla and Google datasets with interactive Plotly charts.
 
+<!-- live:start -->
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+
+![Screenshot of the website](docs/screenshot.jpg)
+<!-- live:end -->
+
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras%20LSTM-FF6F00?logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Linear%20Regression-F7931E?logo=scikitlearn&logoColor=white)
@@ -39,6 +47,13 @@ The notebooks were written in Google Colab; `stock_pdt.ipynb` expects `tesla.csv
 ## Notes
 
 Next-day price models look accurate on charts because tomorrow's price is close to today's. A fair evaluation compares against a naive "tomorrow = today" baseline and reports directional accuracy — good next steps for this project. This is a learning project, not trading advice.
+
+## Deployment
+
+The website is pre-built as static files in [`docs/`](docs/), so it needs no build step:
+
+- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/Stock_Market_Prediction/
+- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
 
 ## Author
 

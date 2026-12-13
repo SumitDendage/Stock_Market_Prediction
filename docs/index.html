@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Market Price Prediction · Sumit Dendage</title>
+<meta name="description" content="LSTM forecasting of Google closing prices on 60-day windows, with linear-regression and LSTM baselines on Tesla and Google data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top"><a class="brand" href="https://github.com/SumitDendage/Stock_Market_Prediction">SumitDendage/Stock_Market_Prediction</a><div><a href="#charts">Charts</a><a href="#notebooks">Notebooks</a><a href="#about">About</a><a href="https://github.com/SumitDendage/Stock_Market_Prediction" class="gh">GitHub ↗</a></div></nav>
+    <h1>Stock Market Price Prediction</h1>
+    <p class="tagline">LSTM forecasting of Google closing prices on 60-day windows, with linear-regression and LSTM baselines on Tesla and Google data.</p>
+    <ul class="tech"><li>Python</li><li>Pandas</li><li>TensorFlow / Keras</li><li>LSTM</li><li>scikit-learn</li><li>Plotly</li></ul>
+    <div class="stats"><div class="stat"><span>Model</span><strong>LSTM</strong></div><div class="stat"><span>Window</span><strong>60 days</strong></div><div class="stat"><span>Baseline test R²</span><strong>0.861</strong></div><div class="stat"><span>Notebooks</span><strong>2</strong></div><div class="stat"><span>Charts</span><strong>7</strong></div></div>
+  </div>
+</header>
+<main class="wrap">
+  
+  <section id="charts"><h2>Charts from the analysis</h2><p class="sub">Rendered from the notebook outputs. Click a chart to enlarge it.</p><div class="gallery"><figure><a href="charts/stock-pred-1.png"><img src="charts/stock-pred-1.png" alt="Stock Price Prediction" loading="lazy"></a><figcaption>Stock Price Prediction</figcaption></figure><figure><a href="charts/stock-pred-2.png"><img src="charts/stock-pred-2.png" alt="Stock Price and Moving Averages for Google (GOOG)" loading="lazy"></a><figcaption>Stock Price and Moving Averages for Google (GOOG)</figcaption></figure><figure><a href="charts/stock-pred-3.png"><img src="charts/stock-pred-3.png" alt="Google Stock Price with Bollinger Bands" loading="lazy"></a><figcaption>Google Stock Price with Bollinger Bands</figcaption></figure><figure><a href="charts/stock-pred-4.png"><img src="charts/stock-pred-4.png" alt="Stock Price vs Predicted Price" loading="lazy"></a><figcaption>Stock Price vs Predicted Price</figcaption></figure><figure><a href="charts/stock-pred-5.png"><img src="charts/stock-pred-5.png" alt="Actual vs Predicted Stock Price" loading="lazy"></a><figcaption>Actual vs Predicted Stock Price</figcaption></figure><figure><a href="charts/stock-pdt-6.png"><img src="charts/stock-pdt-6.png" alt="Boxplot of Tesla Stock Prices" loading="lazy"></a><figcaption>Boxplot of Tesla Stock Prices</figcaption></figure><figure><a href="charts/stock-pdt-7.png"><img src="charts/stock-pdt-7.png" alt="Training model loss" loading="lazy"></a><figcaption>Training model loss</figcaption></figure></div></section>
+  <section id="notebooks"><h2>Notebooks</h2><p class="sub">Full notebooks with code and saved outputs.</p><div class="nbs"><a class="nb" href="notebooks/stock-pred.html"><strong>stock__pred_.ipynb</strong><span>9 cells · 8 code · 5 charts</span><em>Open rendered notebook →</em></a><a class="nb" href="notebooks/stock-pdt.html"><strong>stock_pdt.ipynb</strong><span>35 cells · 35 code · 2 charts</span><em>Open rendered notebook →</em></a></div></section>
+  <section id="about" class="readme"><h2>About the project</h2><p>Time-series experiments for forecasting stock closing prices: an <strong>LSTM network</strong> trained on 60-day windows of Google (GOOG) prices, and baseline <strong>linear regression</strong> and LSTM studies on Tesla and Google datasets with interactive Plotly charts.</p>
+<p>
+
+
+</p>
+<h2>Notebooks</h2>
+<h3><code>stock__pred_.ipynb</code> — LSTM forecaster (main model)</h3>
+<ol>
+<li>Download daily GOOG prices for 2015–2023 with <strong>yfinance</strong> (any ticker works).</li>
+<li>Scale closing prices to 0–1 with <code>MinMaxScaler</code>.</li>
+<li>Build sliding windows: the previous <strong>60 days</strong> predict the next day's close.</li>
+<li>Split chronologically, 80 % train / 20 % test (no shuffling, so the test set is truly "future").</li>
+<li>Stacked <strong>LSTM (50 units) → Dropout → LSTM → Dropout → Dense</strong> network, trained for 20 epochs.</li>
+<li>Inverse-scale predictions, plot them against real prices and report the test MSE.</li>
+<li>Moving-average visualisations of the price series.</li>
+</ol>
+<h3><code>stock_pdt.ipynb</code> — exploration and baselines</h3>
+<ul>
+<li>Tesla daily prices (June 2010 – March 2019): summary statistics and an interactive Plotly price chart.</li>
+<li><strong>Linear regression on time</strong> as a trend baseline: R² 0.866 (train) / 0.861 (test).</li>
+<li>Further LSTM experiments on a Google price dataset.</li>
+</ul>
+<h2>Run it</h2>
+<pre><code class="language-bash">git clone https://github.com/SumitDendage/Stock_Market_Prediction.git
+cd Stock_Market_Prediction
+pip install numpy pandas matplotlib scikit-learn tensorflow yfinance plotly chart-studio jupyter
+jupyter notebook stock__pred_.ipynb
+</code></pre>
+<p>The notebooks were written in Google Colab; <code>stock_pdt.ipynb</code> expects <code>tesla.csv</code> and <code>Google_train_data.csv</code> (Kaggle price histories) in the working folder.</p>
+<h2>Notes</h2>
+<p>Next-day price models look accurate on charts because tomorrow's price is close to today's. A fair evaluation compares against a naive "tomorrow = today" baseline and reports directional accuracy — good next steps for this project. This is a learning project, not trading advice.</p>
+<h2>Author</h2>
+<p><strong>Sumit Dendage</strong> · <a href="https://github.com/SumitDendage">GitHub</a> · <a href="https://www.linkedin.com/in/sumit-dendage-636a50201">LinkedIn</a> · <a href="https://dendagesumitbalkrishna123.medium.com">Medium</a></p></section>
+  
+</main>
+<footer class="wrap"><span>By <a href="https://github.com/SumitDendage">Sumit Dendage</a></span><a href="https://github.com/SumitDendage/Stock_Market_Prediction">Source code on GitHub</a></footer>
+</body>
+</html>
