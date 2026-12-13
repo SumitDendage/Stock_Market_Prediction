@@ -3,11 +3,12 @@
 Time-series experiments for forecasting stock closing prices: an **LSTM network** trained on 60-day windows of Google (GOOG) prices, and baseline **linear regression** and LSTM studies on Tesla and Google datasets with interactive Plotly charts.
 
 <!-- live:start -->
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Fstock--market--prediction-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/stock-market-prediction/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+**Live demo: [sumitdendage-projects.netlify.app/stock-market-prediction](https://sumitdendage-projects.netlify.app/stock-market-prediction/)**
 
-![Screenshot of the website](docs/screenshot.jpg)
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/stock-market-prediction/)
 <!-- live:end -->
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
@@ -50,10 +51,9 @@ Next-day price models look accurate on charts because tomorrow's price is close 
 
 ## Deployment
 
-The website is pre-built as static files in [`docs/`](docs/), so it needs no build step:
+Live at https://sumitdendage-projects.netlify.app/stock-market-prediction/, hosted on Netlify together with my other project demos.
 
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/Stock_Market_Prediction/
-- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
+The site is static files in [`docs/`](docs/) with no build step, so any static host can serve it: `netlify.toml` already points Netlify at `docs/`, and GitHub Pages works with *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
 
 ## Author
 
